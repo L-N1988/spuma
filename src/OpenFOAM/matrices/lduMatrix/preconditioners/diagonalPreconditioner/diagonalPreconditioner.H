@@ -89,6 +89,12 @@ public:
             const dictionary& solverControlsUnused
         );
 
+        diagonalPreconditioner
+        (
+            const lduMatrix&,
+            const dictionary& solverControlsUnused
+        );
+
 
     //- Destructor
     virtual ~diagonalPreconditioner() = default;

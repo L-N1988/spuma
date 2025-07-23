@@ -69,6 +69,28 @@ Foam::diagonalPreconditioner::diagonalPreconditioner
 }
 
 
+Foam::diagonalPreconditioner::diagonalPreconditioner
+(
+    const lduMatrix& matrix,
+    const dictionary&
+)
+:
+    lduMatrix::preconditioner(),
+    rD(matrix.diag().size())
+{
+    solveScalar* __restrict__ rDPtr = rD.begin();
+    const scalar* __restrict__ DPtr = matrix.diag().begin();
+
+    const label nCells = rD.size();
+
+    auto Lambda = [=](label cell)
+    {
+        rDPtr[cell] = 1.0/DPtr[cell];
+    };
+    foamExecutor exec;
+    exec.parallelFor(Lambda, nCells);
+}
+
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
 void Foam::diagonalPreconditioner::precondition
