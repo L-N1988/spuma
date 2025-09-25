@@ -41,6 +41,7 @@ SourceFiles
 #define powerMethod_H
 
 #include "lduMatrix.H"
+#include "eigenValueSolver.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -52,6 +53,8 @@ namespace Foam
 \*---------------------------------------------------------------------------*/
 
 class powerMethod
+: 
+    public eigenValueSolver
 {
 
 public:
@@ -62,14 +65,33 @@ public:
 
     // Constructors
 
-        //- default constructor
-        powerMethod() = default;
+        //- constructor
+
+        powerMethod()
+        : eigenValueSolver()
+        {};
+
+        powerMethod(Istream&)
+        : eigenValueSolver()
+        {};
 
     // Member Functions
 
-	static scalar maxEigenvalue
+        //- get maximum eigenvalue of a matrix
+        virtual scalar maxEigenvalue
         (
             const lduMatrix& matrix_,
+            const FieldField<Field, scalar>& interfaceBouCoeffs_,
+            const lduInterfaceFieldPtrsList& interfaces_,
+            const direction cmpt
+        );
+        
+        //- get maximum eigenvalue of a matrix preconditioned
+        //  with a diagonal preconditioner
+        virtual scalar maxEigenvalue
+        (
+            const lduMatrix& matrix_,
+            const lduMatrix::preconditioner& preconditioner_,
             const FieldField<Field, scalar>& interfaceBouCoeffs_,
             const lduInterfaceFieldPtrsList& interfaces_,
             const direction cmpt
