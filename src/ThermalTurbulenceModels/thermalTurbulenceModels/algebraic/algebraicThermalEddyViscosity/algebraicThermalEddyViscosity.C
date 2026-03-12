@@ -47,6 +47,7 @@ algebraicThermalEddyViscosity<BasicTurbulenceModel>::algebraicThermalEddyViscosi
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName
 )
@@ -59,6 +60,7 @@ algebraicThermalEddyViscosity<BasicTurbulenceModel>::algebraicThermalEddyViscosi
         U,
         alphaRhoPhi,
         phi,
+	thermo,
         transport,
         propertiesName
     )

@@ -38,23 +38,18 @@ License
             Alpha,                                                             \
             Rho,                                                               \
             baseModel,                                                         \
-            Thermo                                                             \
-        > Thermo##baseModel;                                                   \
+            Thermo,                                                            \
+	    Transport                                                          \
+        > Thermo##Transport##baseModel;                                        \
                                                                                \
         typedef BaseModel<Thermo, Transport>                                   \
             Thermo##Transport##BaseModel;                                      \
                                                                                \
         typedef laminarThermalModel<Thermo##Transport##BaseModel>              \
-            laminar##Thermo##Transport##BaseModel;                                        \
+            laminar##Thermo##Transport##BaseModel;                             \
                                                                                \
-        typedef algebraicModel<Thermo##Transport##BaseModel>                              \
-            algebraic##Thermo##Transport##BaseModel;                                      \
-	                                                                       \
-        typedef RASModel<Thermo##Transport##BaseModel>                                    \
-            RAS##Thermo##Transport##BaseModel;                                         \
-                                                                               \
-        typedef LESModel<Thermo##Transport##BaseModel>                                 \
-            LES##Thermo##Transport##BaseModel;                                         \
+        typedef algebraicModel<Thermo##Transport##BaseModel>                   \
+            algebraic##Thermo##Transport##BaseModel;                           \
     }
 
 // Legacy name
@@ -71,7 +66,7 @@ License
         /* Turbulence selection table */                                              \
         defineTemplateRunTimeSelectionTable                                           \
         (                                                                             \
-            Thermo##baseModel,                                                        \
+            Thermo##Transport##baseModel,                                                        \
             dictionary                                                                \
         );                                                                            \
                                                                                       \
@@ -83,7 +78,7 @@ License
                                                                                       \
         addToRunTimeSelectionTable                                                    \
         (                                                                             \
-            Thermo##baseModel,                                                        \
+            Thermo##Transport##baseModel,                                                        \
             laminar##Thermo##Transport##BaseModel,                                               \
             dictionary                                                                \
         );                                                                            \
@@ -96,34 +91,8 @@ License
                                                                                       \
         addToRunTimeSelectionTable                                                    \
         (                                                                             \
-            Thermo##baseModel,                                                        \
+            Thermo##Transport##baseModel,                                                        \
             algebraic##Thermo##Transport##BaseModel,                                             \
-            dictionary                                                                \
-        );                                                                            \
-	                                                                              \
-        /* RAS models */                                                              \
-        defineNamedTemplateTypeNameAndDebug(RAS##Thermo##Transport##BaseModel, 0);               \
-                                                                                      \
-        defineTemplateRunTimeSelectionTable                                           \
-        (RAS##Thermo##Transport##BaseModel, dictionary);                                      \
-                                                                                      \
-        addToRunTimeSelectionTable                                                    \
-        (                                                                             \
-            Thermo##baseModel,                                                     \
-            RAS##Thermo##Transport##BaseModel,                                                \
-            dictionary                                                                \
-        );                                                                            \
-                                                                                      \
-        /* LES models */                                                              \
-        defineNamedTemplateTypeNameAndDebug(LES##Thermo##Transport##BaseModel, 0);            \
-                                                                                      \
-        defineTemplateRunTimeSelectionTable                                           \
-        (LES##Thermo##Transport##BaseModel, dictionary);                                      \
-                                                                                      \
-        addToRunTimeSelectionTable                                                    \
-        (                                                                             \
-            Thermo##baseModel,                                                     \
-            LES##Thermo##Transport##BaseModel,                                                \
             dictionary                                                                \
         );                                                                            \
     }

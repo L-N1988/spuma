@@ -26,14 +26,15 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "IncompressibleThermalTurbulenceModel.H"
+#include "incompressibleTurbulenceModel.H"
 #include "fluidThermo.H"
 #include "incompressible/transportModel/transportModel.H"
 
 #include "addToRunTimeSelectionTable.H"
 #include "makeThermalTurbulenceModel.H"
 
-#include "RASModel.H"
-#include "LESModel.H"
+// #include "RASModel.H"
+// #include "LESModel.H"
 #include "laminarThermalModel.H"
 #include "algebraicModel.H"
 
@@ -46,24 +47,24 @@ makeThermalTurbulenceModelTypes
     incompressibleThermalTurbulenceModel,
     IncompressibleThermalTurbulenceModel,
     fluidThermo,
-    transportModel
+    incompressibleTurbulenceModel
 );
 
 #define makeLaminarThermalModel(Type)                                                 \
     makeTemplatedThermalTurbulenceModel                                               \
-    (fluidThermotransportModelIncompressibleThermalTurbulenceModel, laminar, Type)
+    (fluidThermoincompressibleTurbulenceModelIncompressibleThermalTurbulenceModel, laminar, Type)
 
 #define makeAlgebraicThermalModel(Type)                                               \
     makeTemplatedThermalTurbulenceModel                                               \
-    (fluidThermotransportModelIncompressibleThermalTurbulenceModel, algebraic, Type)
+    (fluidThermoincompressibleTurbulenceModelIncompressibleThermalTurbulenceModel, algebraic, Type)
 
-#define makeRASThermalModel(Type)                                                     \
+/*#define makeRASThermalModel(Type)                                                     \
     makeTemplatedThermalTurbulenceModel                                               \
     (fluidThermotransportModelIncompressibleThermalTurbulenceModel, RAS, Type)
 
 #define makeLESThermalModel(Type)                                                     \
     makeTemplatedThermalTurbulenceModel                                               \
-    (fluidThermotransportModelIncompressibleThermalTurbulenceModel, LES, Type)
+    (fluidThermotransportModelIncompressibleThermalTurbulenceModel, LES, Type)*/
 
 
 // ************************************************************************* //

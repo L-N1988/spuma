@@ -51,11 +51,12 @@ Fourier<BasicTurbulenceModel>::Fourier
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName
 )
 :
-    linearViscousStress<laminarThermalModel<BasicTurbulenceModel>>
+    linearViscousThermalStress<laminarThermalModel<BasicTurbulenceModel>>
     (
         typeName,
         alpha,
@@ -63,6 +64,7 @@ Fourier<BasicTurbulenceModel>::Fourier
         U,
         alphaRhoPhi,
         phi,
+	thermo,
         transport,
         propertiesName
     )

@@ -50,7 +50,7 @@ volScalarField T
     ),
     mesh
 );
-
+// volScalarField& T = thermo.T();
 
 #include "createPhi.H"
 

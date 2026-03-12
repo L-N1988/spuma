@@ -61,7 +61,8 @@ class IncompressibleThermalTurbulenceModel
         geometricOneField,
         geometricOneField,
         incompressibleThermalTurbulenceModel,
-        ThermoPhysicalModel
+        ThermoPhysicalModel,
+	TransportModel
     >
 {
 
@@ -70,7 +71,8 @@ public:
     typedef geometricOneField alphaField;
     typedef geometricOneField rhoField;
     typedef ThermoPhysicalModel thermoPhysicalModel;
-    typedef IncompressibleTurbulenceModel<TransportModel> momentumTurbulenceModel;
+    // typedef IncompressibleTurbulenceModel<TransportModel> momentumTurbulenceModel;
+    typedef TransportModel transportModel;
 
     // Constructors
 
@@ -84,6 +86,7 @@ public:
             const surfaceScalarField& alphaRhoPhi,
             const surfaceScalarField& phi,
             const ThermoPhysicalModel& thermo,
+	    const TransportModel& transport,
             const word& propertiesName
         );
 
@@ -96,7 +99,8 @@ public:
             const volVectorField& U,
             const surfaceScalarField& phi,
             const ThermoPhysicalModel& thermoPhysicalModel,
-	          IncompressibleTurbulenceModel<TransportModel>& momentumTurbulenceModel,
+	          TransportModel& transportModel,
+//	          IncompressibleTurbulenceModel<TransportModel>& momentumTurbulenceModel,
             const word& propertiesName = thermalTurbulenceModel::propertiesName
         );
 

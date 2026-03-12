@@ -41,6 +41,7 @@ IncompressibleThermalTurbulenceModel
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
     const ThermoPhysicalModel& thermo,
+    const TransportModel& transport,
     const word& propertiesName
 )
 :
@@ -49,7 +50,8 @@ IncompressibleThermalTurbulenceModel
         geometricOneField,
         geometricOneField,
         incompressibleThermalTurbulenceModel,
-        ThermoPhysicalModel
+        ThermoPhysicalModel,
+	TransportModel
     >
     (
         alpha,
@@ -58,6 +60,7 @@ IncompressibleThermalTurbulenceModel
         alphaRhoPhi,
         phi,
         thermo,
+	transport,
         propertiesName
     )
 {}
@@ -72,7 +75,8 @@ Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>:
     const volVectorField& U,
     const surfaceScalarField& phi,
     const ThermoPhysicalModel& thermo,
-          IncompressibleTurbulenceModel<TransportModel>& momentumTurbulenceModel,
+ //         IncompressibleTurbulenceModel<TransportModel>& momentumTurbulenceModel,
+          transportModel& transport,
     const word& propertiesName
 )
 {
@@ -84,7 +88,8 @@ Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>:
             geometricOneField,
             geometricOneField,
             incompressibleThermalTurbulenceModel,
-            ThermoPhysicalModel
+            ThermoPhysicalModel,
+	    TransportModel
         >::New
         (
             geometricOneField(),
@@ -93,6 +98,7 @@ Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>:
             phi,
             phi,
             thermo,
+	    transport,
             propertiesName
         ).ptr())
     );

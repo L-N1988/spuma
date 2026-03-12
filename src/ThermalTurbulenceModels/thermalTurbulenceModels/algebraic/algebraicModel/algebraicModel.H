@@ -106,6 +106,7 @@ public:
 
     typedef typename BasicTurbulenceModel::alphaField alphaField;
     typedef typename BasicTurbulenceModel::rhoField rhoField;
+    typedef typename BasicTurbulenceModel::thermoPhysicalModel thermoPhysicalModel;
     typedef typename BasicTurbulenceModel::transportModel transportModel;
 
 
@@ -126,10 +127,11 @@ public:
                 const volVectorField& U,
                 const surfaceScalarField& alphaRhoPhi,
                 const surfaceScalarField& phi,
+		const thermoPhysicalModel& thermo,
                 const transportModel& transport,
                 const word& propertiesName
             ),
-            (alpha, rho, U, alphaRhoPhi, phi, transport, propertiesName)
+            (alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
         );
 
 
@@ -144,6 +146,7 @@ public:
             const volVectorField& U,
             const surfaceScalarField& alphaRhoPhi,
             const surfaceScalarField& phi,
+	    const thermoPhysicalModel& thermo,
             const transportModel& transport,
             const word& propertiesName
         );
@@ -159,6 +162,7 @@ public:
             const volVectorField& U,
             const surfaceScalarField& alphaRhoPhi,
             const surfaceScalarField& phi,
+	    const thermoPhysicalModel& thermo,
             const transportModel& transport,
             const word& propertiesName = thermalTurbulenceModel::propertiesName
         );

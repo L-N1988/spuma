@@ -38,7 +38,7 @@ defineThermalTurbulenceModelTypes
     incompressibleThermalTurbulenceModel,
     IncompressibleThermalTurbulenceModel,
     fluidThermo,
-    transportModel
+    incompressibleTurbulenceModel
 );
 
 makeBaseThermalTurbulenceModel
@@ -48,7 +48,7 @@ makeBaseThermalTurbulenceModel
     incompressibleThermalTurbulenceModel,
     IncompressibleThermalTurbulenceModel,
     fluidThermo,
-    transportModel
+    incompressibleTurbulenceModel
 );
 
 

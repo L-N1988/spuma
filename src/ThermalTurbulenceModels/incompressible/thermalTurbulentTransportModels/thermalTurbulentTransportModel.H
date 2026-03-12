@@ -47,8 +47,8 @@ SourceFiles
 #define Foam_thermalTurbulentTransportModel_H
 
 #include "IncompressibleThermalTurbulenceModel.H"
-#include "IncompressibleTurbulenceModel.H"
-#include "incompressible/transportModel/transportModel.H"
+#include "incompressibleTurbulenceModel.H"
+// #include "incompressible/transportModel/transportModel.H"
 #include "laminarThermalModel.H"
 #include "fluidThermo.H"
 
@@ -58,7 +58,7 @@ namespace Foam
 {
     namespace incompressible
     {
-        typedef IncompressibleThermalTurbulenceModel<fluidThermo, transportModel> thermalTurbulenceModel;
+        typedef IncompressibleThermalTurbulenceModel<fluidThermo, incompressibleTurbulenceModel> thermalTurbulenceModel;
     }
 }
 

@@ -42,7 +42,7 @@ SourceFiles
 #ifndef thermalEddyViscosity_H
 #define thermalEddyViscosity_H
 
-#include "linearViscousStress.H"
+#include "linearViscousThermalStress.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -56,7 +56,7 @@ namespace Foam
 template<class BasicTurbulenceModel>
 class thermalEddyViscosity
 :
-    public linearViscousStress<BasicTurbulenceModel>
+    public linearViscousThermalStress<BasicTurbulenceModel>
 {
 
 protected:
@@ -77,6 +77,7 @@ public:
 
     typedef typename BasicTurbulenceModel::alphaField alphaField;
     typedef typename BasicTurbulenceModel::rhoField rhoField;
+    typedef typename BasicTurbulenceModel::thermoPhysicalModel thermoPhysicalModel;
     typedef typename BasicTurbulenceModel::transportModel transportModel;
 
 
@@ -91,6 +92,7 @@ public:
             const volVectorField& U,
             const surfaceScalarField& alphaRhoPhi,
             const surfaceScalarField& phi,
+	    const thermoPhysicalModel& thermo,
             const transportModel& transport,
             const word& propertiesName
         );

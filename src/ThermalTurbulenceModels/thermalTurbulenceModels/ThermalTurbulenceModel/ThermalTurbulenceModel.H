@@ -38,7 +38,7 @@ SourceFiles
 #ifndef ThermalTurbulenceModel_H
 #define ThermalTurbulenceModel_H
 
-#include "turbulenceModel.H"
+#include "thermalTurbulenceModel.H"
 #include "autoPtr.H"
 #include "runTimeSelectionTables.H"
 
@@ -56,6 +56,7 @@ template
     class Alpha,
     class Rho,
     class BasicTurbulenceModel,
+    class ThermoPhysicalModel,
     class TransportModel
 >
 class ThermalTurbulenceModel
@@ -67,6 +68,7 @@ public:
 
     typedef Alpha alphaField;
     typedef Rho rhoField;
+    typedef ThermoPhysicalModel thermoPhysicalModel;
     typedef TransportModel transportModel;
 
 
@@ -76,6 +78,7 @@ protected:
 
         const alphaField& alpha_;
         const transportModel& transport_;
+	const thermoPhysicalModel& thermo_;
 
 
     // Protected Member Functions
@@ -102,10 +105,11 @@ public:
                 const volVectorField& U,
                 const surfaceScalarField& alphaRhoPhi,
                 const surfaceScalarField& phi,
+		const thermoPhysicalModel& thermo,
                 const transportModel& transport,
                 const word& propertiesName
             ),
-            (alpha, rho, U, alphaRhoPhi, phi, transport, propertiesName)
+            (alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
         );
 
 
@@ -119,6 +123,7 @@ public:
             const volVectorField& U,
             const surfaceScalarField& alphaRhoPhi,
             const surfaceScalarField& phi,
+	    const thermoPhysicalModel& thermo,
             const transportModel& transport,
             const word& propertiesName
         );
@@ -134,8 +139,9 @@ public:
             const volVectorField& U,
             const surfaceScalarField& alphaRhoPhi,
             const surfaceScalarField& phi,
+	    const thermoPhysicalModel& thermo,
             const transportModel& transport,
-            const word& propertiesName = turbulenceModel::propertiesName
+            const word& propertiesName = thermalTurbulenceModel::propertiesName
         );
 
 
@@ -149,6 +155,12 @@ public:
         const alphaField& alpha() const
         {
             return alpha_;
+        }
+
+        //- Access function to incompressible thermo physical model
+        const thermoPhysicalModel& thermo() const
+        {
+            return thermo_;
         }
 
         //- Access function to incompressible transport model

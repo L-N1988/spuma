@@ -53,6 +53,7 @@ Foam::laminarThermalModel<BasicTurbulenceModel>::laminarThermalModel
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName
 )
@@ -65,7 +66,8 @@ Foam::laminarThermalModel<BasicTurbulenceModel>::laminarThermalModel
         U,
         alphaRhoPhi,
         phi,
-        transport,
+        thermo,
+	transport,
         propertiesName
     ),
 
@@ -90,6 +92,7 @@ Foam::laminarThermalModel<BasicTurbulenceModel>::New
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName
 )
@@ -143,7 +146,9 @@ Foam::laminarThermalModel<BasicTurbulenceModel>::New
                 U,
                 alphaRhoPhi,
                 phi,
-                transport, propertiesName)
+		thermo,
+                transport, 
+		propertiesName)
         );
     }
     else
@@ -160,6 +165,7 @@ Foam::laminarThermalModel<BasicTurbulenceModel>::New
                 U,
                 alphaRhoPhi,
                 phi,
+                thermo,
                 transport,
                 propertiesName
             )

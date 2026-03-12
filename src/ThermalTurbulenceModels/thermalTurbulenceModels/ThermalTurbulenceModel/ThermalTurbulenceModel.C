@@ -38,9 +38,10 @@ template
     class Alpha,
     class Rho,
     class BasicTurbulenceModel,
+    class ThermoPhysicalModel,
     class TransportModel
 >
-Foam::ThermalTurbulenceModel<Alpha, Rho, BasicTurbulenceModel, TransportModel>::
+Foam::ThermalTurbulenceModel<Alpha, Rho, BasicTurbulenceModel, ThermoPhysicalModel, TransportModel>::
 ThermalTurbulenceModel
 (
     const alphaField& alpha,
@@ -48,6 +49,7 @@ ThermalTurbulenceModel
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName
 )
@@ -61,6 +63,7 @@ ThermalTurbulenceModel
         propertiesName
     ),
     alpha_(alpha),
+    thermo_(thermo),
     transport_(transport)
 {}
 
@@ -72,19 +75,21 @@ template
     class Alpha,
     class Rho,
     class BasicTurbulenceModel,
+    class ThermoPhysicalModel,
     class TransportModel
 >
 Foam::autoPtr
 <
-    Foam::ThermalTurbulenceModel<Alpha, Rho, BasicTurbulenceModel, TransportModel>
+    Foam::ThermalTurbulenceModel<Alpha, Rho, BasicTurbulenceModel, ThermoPhysicalModel, TransportModel>
 >
-Foam::ThermalTurbulenceModel<Alpha, Rho, BasicTurbulenceModel, TransportModel>::New
+Foam::ThermalTurbulenceModel<Alpha, Rho, BasicTurbulenceModel, ThermoPhysicalModel, TransportModel>::New
 (
     const alphaField& alpha,
     const rhoField& rho,
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName
 )
@@ -121,7 +126,7 @@ Foam::ThermalTurbulenceModel<Alpha, Rho, BasicTurbulenceModel, TransportModel>::
 
     return autoPtr<ThermalTurbulenceModel>
     (
-        ctorPtr(alpha, rho, U, alphaRhoPhi, phi, transport, propertiesName)
+        ctorPtr(alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
     );
 }
 

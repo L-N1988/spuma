@@ -52,6 +52,7 @@ Foam::algebraicModel<BasicTurbulenceModel>::algebraicModel
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName
 )
@@ -64,6 +65,7 @@ Foam::algebraicModel<BasicTurbulenceModel>::algebraicModel
         U,
         alphaRhoPhi,
         phi,
+	thermo,
         transport,
         propertiesName
     ),
@@ -125,6 +127,7 @@ Foam::algebraicModel<BasicTurbulenceModel>::New
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName
 )
@@ -167,7 +170,7 @@ Foam::algebraicModel<BasicTurbulenceModel>::New
 
     return autoPtr<algebraicModel>
     (
-        ctorPtr(alpha, rho, U, alphaRhoPhi, phi, transport, propertiesName)
+        ctorPtr(alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
     );
 }
 

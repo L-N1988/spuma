@@ -43,7 +43,7 @@ SourceFiles
 #define Fourier_H
 
 #include "laminarThermalModel.H"
-#include "linearViscousStress.H"
+#include "linearViscousThermalStress.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -59,13 +59,14 @@ namespace laminarModels
 template<class BasicTurbulenceModel>
 class Fourier
 :
-    public linearViscousStress<laminarThermalModel<BasicTurbulenceModel>>
+    public linearViscousThermalStress<laminarThermalModel<BasicTurbulenceModel>>
 {
 
 public:
 
     typedef typename BasicTurbulenceModel::alphaField alphaField;
     typedef typename BasicTurbulenceModel::rhoField rhoField;
+    typedef typename BasicTurbulenceModel::thermoPhysicalModel thermoPhysicalModel; 
     typedef typename BasicTurbulenceModel::transportModel transportModel;
 
 
@@ -83,6 +84,7 @@ public:
             const volVectorField& U,
             const surfaceScalarField& alphaRhoPhi,
             const surfaceScalarField& phi,
+	    const thermoPhysicalModel& thermo,
             const transportModel& transport,
             const word& propertiesName = thermalTurbulenceModel::propertiesName
         );
@@ -98,6 +100,7 @@ public:
             const volVectorField& U,
             const surfaceScalarField& alphaRhoPhi,
             const surfaceScalarField& phi,
+	    const thermoPhysicalModel& thermo,
             const transportModel& transport,
             const word& propertiesName = thermalTurbulenceModel::propertiesName
         );

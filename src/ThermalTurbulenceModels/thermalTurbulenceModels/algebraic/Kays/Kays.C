@@ -64,16 +64,43 @@ tmp<volScalarField> Kays<BasicTurbulenceModel>::k
 template<class BasicTurbulenceModel>
 void Kays<BasicTurbulenceModel>::correctAlphat()
 {
-    const volScalarField& alphat = this->alphat_;
-    const volScalarField& alpha = this->transport_.alpha();
-    //const volScalarField& T = this->transport_.T();
-    const volScalarField& nu = this->transport_.nu();
-    const volScalarField& rho = this->transport_.rho();
+    tmp<volScalarField> tnut = this->transport_.nut();
+    const volScalarField& nut = tnut.cref();
+    auto nutPtr = nut.cbegin();
 
-    // /Kays correlation
-    // Inverse of Kays turbulent Prandtl number −
-    // IkaysPrt_ = ( nut ∗ Pr ( ) ) / ( t h i s −>P r t ∗ nut ∗ Pr ( ) + 0 . 7 ∗ nu ) ;
-    // t h i s −>a l p h a t = t h i s −>m o m e n t u m T r a n s p o r t ( ) . rho ( ) ∗ nut ∗ IkaysPrt_ ;
+    const scalar Prt = this->PrtInfty_.value();
+    auto alphatPtr = this->alphat_.begin();
+    
+    tmp<volScalarField> trho = this->thermo_.rho();
+    const volScalarField& rho = trho.cref();
+    auto rhoPtr = rho.cbegin();
+
+    tmp<volScalarField> tnu = this->thermo_.nu();
+    const volScalarField& nu = tnu.cref();
+    auto nuPtr = nu.cbegin();
+
+    tmp<volScalarField> talpha = this->thermo_.alpha();
+    const volScalarField& alpha = talpha.cref();
+    auto alphaPtr = alpha.cbegin();
+
+    Info << average(alpha/rho) << nl; 
+    Info << average(nu) << nl;
+    Info << average(rho) << nl;
+    Info << average(nut) << nl;
+    Info << average(this->alphat_) << nl;
+    Info << Prt << nl;
+
+
+    Info << "Running Kays" << nl;
+
+    foamExecutor exec;
+    auto Lambda = [=](label celli)
+    {
+        const scalar Pr = nuPtr[celli]*rho[celli]/alphaPtr[celli];
+        const scalar IKaysPrt = nutPtr[celli] * Pr / (Prt * nutPtr[celli] * Pr + 0.7 * nuPtr[celli]);
+        alphatPtr[celli] = rhoPtr[celli] * nutPtr[celli] * IKaysPrt;
+    };
+    exec.parallelFor(Lambda, this->alphat_.size());
 
     this->alphat_.correctBoundaryConditions();
     fv::options::New(this->mesh_).correct(this->alphat_);
@@ -92,6 +119,7 @@ Kays<BasicTurbulenceModel>::Kays
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName,
     const word& type
@@ -105,6 +133,7 @@ Kays<BasicTurbulenceModel>::Kays
         U,
         alphaRhoPhi,
         phi,
+	thermo,
         transport,
         propertiesName
     ),

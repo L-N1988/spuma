@@ -42,11 +42,12 @@ Foam::thermalEddyViscosity<BasicTurbulenceModel>::thermalEddyViscosity
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
+    const thermoPhysicalModel& thermo,
     const transportModel& transport,
     const word& propertiesName
 )
 :
-    linearViscousStress<BasicTurbulenceModel>
+    linearViscousThermalStress<BasicTurbulenceModel>
     (
         type,
         alpha,
@@ -54,6 +55,7 @@ Foam::thermalEddyViscosity<BasicTurbulenceModel>::thermalEddyViscosity
         U,
         alphaRhoPhi,
         phi,
+	thermo,
         transport,
         propertiesName
     ),
