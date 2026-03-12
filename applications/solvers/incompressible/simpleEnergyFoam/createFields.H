@@ -67,10 +67,11 @@ autoPtr<incompressible::turbulenceModel> turbulence
 (
     incompressible::turbulenceModel::New(U, phi, laminarTransport)
 );
+incompressible::turbulenceModel& momentumTurbulence = turbulence.ref();
 
 autoPtr<incompressible::thermalTurbulenceModel> thermalTurbulence
 (
-    incompressible::thermalTurbulenceModel::New(U, phi, thermo)
+    incompressible::thermalTurbulenceModel::New(U, phi, thermo, momentumTurbulence)
 );
 
 dimensionedScalar Pr("Pr", dimless, laminarTransport);

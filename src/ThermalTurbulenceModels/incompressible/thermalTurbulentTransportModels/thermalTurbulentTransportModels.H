@@ -27,6 +27,7 @@ License
 
 #include "IncompressibleThermalTurbulenceModel.H"
 #include "fluidThermo.H"
+#include "incompressible/transportModel/transportModel.H"
 
 #include "addToRunTimeSelectionTable.H"
 #include "makeThermalTurbulenceModel.H"
@@ -44,24 +45,25 @@ makeThermalTurbulenceModelTypes
     geometricOneField,
     incompressibleThermalTurbulenceModel,
     IncompressibleThermalTurbulenceModel,
-    fluidThermo
+    fluidThermo,
+    transportModel
 );
 
 #define makeLaminarThermalModel(Type)                                                 \
     makeTemplatedThermalTurbulenceModel                                               \
-    (fluidThermoIncompressibleThermalTurbulenceModel, laminar, Type)
+    (fluidThermotransportModelIncompressibleThermalTurbulenceModel, laminar, Type)
 
-#define makeAlgebraicModel(Type)                                                      \
+#define makeAlgebraicThermalModel(Type)                                               \
     makeTemplatedThermalTurbulenceModel                                               \
-    (fluidThermoIncompressibleThermalTurbulenceModel, algebraic, Type)
+    (fluidThermotransportModelIncompressibleThermalTurbulenceModel, algebraic, Type)
 
-#define makeTRASModel(Type)                                                          \
-    makeTemplatedThermalTurbulenceModel                                              \
-    (fluidThermoIncompressibleThermalTurbulenceModel, RAS, Type)
+#define makeRASThermalModel(Type)                                                     \
+    makeTemplatedThermalTurbulenceModel                                               \
+    (fluidThermotransportModelIncompressibleThermalTurbulenceModel, RAS, Type)
 
-#define makeTLESModel(Type)                                                          \
-    makeTemplatedThermalTurbulenceModel                                              \
-    (fluidThermoIncompressibleThermalTurbulenceModel, LES, Type)
+#define makeLESThermalModel(Type)                                                     \
+    makeTemplatedThermalTurbulenceModel                                               \
+    (fluidThermotransportModelIncompressibleThermalTurbulenceModel, LES, Type)
 
 
 // ************************************************************************* //

@@ -41,6 +41,7 @@ SourceFiles
 
 #include "ThermalTurbulenceModel.H"
 #include "incompressibleThermalTurbulenceModel.H"
+#include "IncompressibleTurbulenceModel.H"
 #include "fvMatrix.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -52,7 +53,7 @@ namespace Foam
                Class IncompressibleThermalTurbulenceModel Declaration
 \*---------------------------------------------------------------------------*/
 
-template<class TransportModel>
+template<class ThermoPhysicalModel, class TransportModel>
 class IncompressibleThermalTurbulenceModel
 :
     public ThermalTurbulenceModel
@@ -60,7 +61,7 @@ class IncompressibleThermalTurbulenceModel
         geometricOneField,
         geometricOneField,
         incompressibleThermalTurbulenceModel,
-        TransportModel
+        ThermoPhysicalModel
     >
 {
 
@@ -68,8 +69,8 @@ public:
 
     typedef geometricOneField alphaField;
     typedef geometricOneField rhoField;
-    typedef TransportModel transportModel;
-
+    typedef ThermoPhysicalModel thermoPhysicalModel;
+    typedef IncompressibleTurbulenceModel<TransportModel> momentumTurbulenceModel;
 
     // Constructors
 
@@ -82,7 +83,7 @@ public:
             const volVectorField& U,
             const surfaceScalarField& alphaRhoPhi,
             const surfaceScalarField& phi,
-            const TransportModel& transport,
+            const ThermoPhysicalModel& thermo,
             const word& propertiesName
         );
 
@@ -94,7 +95,8 @@ public:
         (
             const volVectorField& U,
             const surfaceScalarField& phi,
-            const TransportModel& transportModel,
+            const ThermoPhysicalModel& thermoPhysicalModel,
+	          IncompressibleTurbulenceModel<TransportModel>& momentumTurbulenceModel,
             const word& propertiesName = thermalTurbulenceModel::propertiesName
         );
 

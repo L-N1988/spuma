@@ -37,7 +37,8 @@ defineThermalTurbulenceModelTypes
     geometricOneField,
     incompressibleThermalTurbulenceModel,
     IncompressibleThermalTurbulenceModel,
-    fluidThermo
+    fluidThermo,
+    transportModel
 );
 
 makeBaseThermalTurbulenceModel
@@ -46,7 +47,8 @@ makeBaseThermalTurbulenceModel
     geometricOneField,
     incompressibleThermalTurbulenceModel,
     IncompressibleThermalTurbulenceModel,
-    fluidThermo
+    fluidThermo,
+    transportModel
 );
 
 
@@ -62,7 +64,7 @@ makeLaminarThermalModel(Fourier);
 // -------------------------------------------------------------------------- //
 
 #include "Kays.H"
-makeAlgebraicModel(Kays);
+makeAlgebraicThermalModel(Kays);
 
 // -------------------------------------------------------------------------- //
 // RAS models

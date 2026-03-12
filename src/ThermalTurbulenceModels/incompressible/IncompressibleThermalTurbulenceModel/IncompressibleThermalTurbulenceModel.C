@@ -30,8 +30,8 @@ License
 
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
 
-template<class TransportModel>
-Foam::IncompressibleThermalTurbulenceModel<TransportModel>::
+template<class ThermoPhysicalModel, class TransportModel>
+Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::
 IncompressibleThermalTurbulenceModel
 (
     const word& type,
@@ -40,7 +40,7 @@ IncompressibleThermalTurbulenceModel
     const volVectorField& U,
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
-    const TransportModel& transport,
+    const ThermoPhysicalModel& thermo,
     const word& propertiesName
 )
 :
@@ -49,7 +49,7 @@ IncompressibleThermalTurbulenceModel
         geometricOneField,
         geometricOneField,
         incompressibleThermalTurbulenceModel,
-        TransportModel
+        ThermoPhysicalModel
     >
     (
         alpha,
@@ -57,7 +57,7 @@ IncompressibleThermalTurbulenceModel
         U,
         alphaRhoPhi,
         phi,
-        transport,
+        thermo,
         propertiesName
     )
 {}
@@ -65,13 +65,14 @@ IncompressibleThermalTurbulenceModel
 
 // * * * * * * * * * * * * * * * * * Selectors * * * * * * * * * * * * * * * //
 
-template<class TransportModel>
-Foam::autoPtr<Foam::IncompressibleThermalTurbulenceModel<TransportModel>>
-Foam::IncompressibleThermalTurbulenceModel<TransportModel>::New
+template<class ThermoPhysicalModel, class TransportModel>
+Foam::autoPtr<Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>>
+Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::New
 (
     const volVectorField& U,
     const surfaceScalarField& phi,
-    const TransportModel& transport,
+    const ThermoPhysicalModel& thermo,
+          IncompressibleTurbulenceModel<TransportModel>& momentumTurbulenceModel,
     const word& propertiesName
 )
 {
@@ -83,7 +84,7 @@ Foam::IncompressibleThermalTurbulenceModel<TransportModel>::New
             geometricOneField,
             geometricOneField,
             incompressibleThermalTurbulenceModel,
-            TransportModel
+            ThermoPhysicalModel
         >::New
         (
             geometricOneField(),
@@ -91,7 +92,7 @@ Foam::IncompressibleThermalTurbulenceModel<TransportModel>::New
             U,
             phi,
             phi,
-            transport,
+            thermo,
             propertiesName
         ).ptr())
     );
@@ -100,17 +101,17 @@ Foam::IncompressibleThermalTurbulenceModel<TransportModel>::New
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
-template<class TransportModel>
+template<class ThermoPhysicalModel, class TransportModel>
 Foam::tmp<Foam::volSymmTensorField>
-Foam::IncompressibleThermalTurbulenceModel<TransportModel>::devReff() const
+Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::devReff() const
 {
     return devRhoReff();
 }
 
 
-template<class TransportModel>
+template<class ThermoPhysicalModel, class TransportModel>
 Foam::tmp<Foam::volSymmTensorField>
-Foam::IncompressibleThermalTurbulenceModel<TransportModel>::devReff
+Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::devReff
 (
     const volVectorField& U
 ) const
@@ -119,9 +120,9 @@ Foam::IncompressibleThermalTurbulenceModel<TransportModel>::devReff
 }
 
 
-template<class TransportModel>
+template<class ThermoPhysicalModel, class TransportModel>
 Foam::tmp<Foam::fvVectorMatrix>
-Foam::IncompressibleThermalTurbulenceModel<TransportModel>::divDevReff
+Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::divDevReff
 (
     volVectorField& U
 ) const
@@ -130,9 +131,9 @@ Foam::IncompressibleThermalTurbulenceModel<TransportModel>::divDevReff
 }
 
 
-template<class TransportModel>
+template<class ThermoPhysicalModel, class TransportModel>
 Foam::tmp<Foam::volSymmTensorField>
-Foam::IncompressibleThermalTurbulenceModel<TransportModel>::devRhoReff() const
+Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::devRhoReff() const
 {
     NotImplemented;
 
@@ -140,9 +141,9 @@ Foam::IncompressibleThermalTurbulenceModel<TransportModel>::devRhoReff() const
 }
 
 
-template<class TransportModel>
+template<class ThermoPhysicalModel, class TransportModel>
 Foam::tmp<Foam::volSymmTensorField>
-Foam::IncompressibleThermalTurbulenceModel<TransportModel>::devRhoReff
+Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::devRhoReff
 (
     const volVectorField& U
 ) const
@@ -153,9 +154,9 @@ Foam::IncompressibleThermalTurbulenceModel<TransportModel>::devRhoReff
 }
 
 
-template<class TransportModel>
+template<class ThermoPhysicalModel, class TransportModel>
 Foam::tmp<Foam::fvVectorMatrix>
-Foam::IncompressibleThermalTurbulenceModel<TransportModel>::divDevRhoReff
+Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::divDevRhoReff
 (
     volVectorField& U
 ) const
@@ -166,9 +167,9 @@ Foam::IncompressibleThermalTurbulenceModel<TransportModel>::divDevRhoReff
 }
 
 
-template<class TransportModel>
+template<class ThermoPhysicalModel, class TransportModel>
 Foam::tmp<Foam::fvVectorMatrix>
-Foam::IncompressibleThermalTurbulenceModel<TransportModel>::divDevRhoReff
+Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::divDevRhoReff
 (
     const volScalarField& rho,
     volVectorField& U
