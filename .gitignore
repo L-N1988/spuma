@@ -86,3 +86,5 @@ doc/Doxygen/DTAGS
 # Ignore the test directory
 /tutorialsTest
 /tutorials
+
+log.make*
