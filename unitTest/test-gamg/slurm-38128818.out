@@ -1,0 +1,69 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : d9bfec1a70-20260317 OPENFOAM=2512 version=v2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : Test-GAMGVectorDiagCheck -pool dummyMemoryPool
+Date   : Mar 20 2026
+Time   : 15:59:45
+Host   : lrdn3434.leonardo.local
+PID    : 887472
+I/O    : uncollated
+Case   : /leonardo/pub/userinternal/apiccol2/SPUMA-GAMG/unitTest/test-gamg
+nProcs : 1
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Initializing CUDA devices
+
+CUDA Driver Version / Runtime Version:  12.2 / 12.3
+Number of threads per block: 128
+
+Create dummyMemoryPool
+ 
+Create time
+
+Create mesh for time = 0
+
+
+=== Phase 1: Solving Laplacian(U) with GAMG ===
+
+GAMG:  Solving for Ux, Initial residual = 1, Final residual = 0.0019742, No Iterations 1
+GAMGSolver::dumpGAMGMatrices wrote to "GAMGVectorDiag/U"
+GAMG:  Solving for Uy, Initial residual = 1, Final residual = 0.0019742, No Iterations 1
+GAMGSolver::dumpGAMGMatrices wrote to "GAMGVectorDiag/U"
+GAMG:  Solving for Uz, Initial residual = 1, Final residual = 0.0019742, No Iterations 1
+
+=== Phase 2: Comparing coupled vs segregated ===
+
+  dumpDir:    "GAMGVectorDiag/U"
+  nLevels:    4
+  components: 3
+  tolerance:  1e-12
+
+  Level 0  nCells=18  nFaces=33
+    diag:     x=0  y=0  z=0
+    off-diag: upper=0  lower=0
+  Level 1  nCells=9  nFaces=16
+    diag:     x=0  y=0  z=0
+    off-diag: upper=0  lower=0
+  Level 2  nCells=4  nFaces=6
+    diag:     x=0  y=0  z=0
+    off-diag: upper=0  lower=0
+  Level 3  nCells=2  nFaces=1
+    diag:     x=0  y=0  z=0
+    off-diag: upper=0  lower=0
+
+Cross-checking off-diag between segregated components:
+  Level 0  cmpt0 vs cmpt1 upper diff=0  cmpt0 vs cmpt2 upper diff=0
+  Level 1  cmpt0 vs cmpt1 upper diff=0  cmpt0 vs cmpt2 upper diff=0
+  Level 2  cmpt0 vs cmpt1 upper diff=0  cmpt0 vs cmpt2 upper diff=0
+  Level 3  cmpt0 vs cmpt1 upper diff=0  cmpt0 vs cmpt2 upper diff=0
+
+PASSED: coupled matches segregated at all 4 GAMG levels

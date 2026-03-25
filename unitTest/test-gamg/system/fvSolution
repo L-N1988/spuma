@@ -1,0 +1,129 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2212                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p
+    {
+
+        solver                GAMG;
+        smoother              twoStageGaussSeidel;
+        tolerance             1e-6; 
+        relTol                0.1;
+        nCellsInCoarsestLevel 4;
+ 
+        interpolateCorrection no;
+        nFinestSweeps         2;
+        nPreSweeps            0;
+        nPostSweeps           1;
+
+        coarsestLevelCorr
+        {
+
+            solver            PCG;
+            preconditioner    aDIC;
+            tolerance         1e-7;
+            relTol            0.05;
+            maxIter           10;
+
+        }
+
+    }
+
+    pFinal
+    {
+        $p;
+        tolerance       1e-06;
+        relTol          0;
+    }
+
+    U
+    {
+        solver                GAMG;
+        smoother              twoStageGaussSeidel;
+        tolerance             1e-8;
+        relTol                0.1;
+        nCellsInCoarsestLevel 2;
+
+        interpolateCorrection no;
+        nFinestSweeps         2;
+        nPreSweeps            0;
+        nPostSweeps           1;
+
+        // Dump segregated + coupled GAMG matrices for comparison
+        vectorDiag            true;
+
+        coarsestLevelCorr
+        {
+            solver            PBiCGStab;
+            preconditioner    aDIC;
+            tolerance         1e-10;
+            relTol            0;
+            maxIter           10;
+        }
+    }
+
+    UFinal
+    {
+        $U;
+        tolerance       1e-10;
+        relTol          0;
+    }
+
+    nuTilda
+    {
+        solver          smoothSolver;
+        smoother        twoStageGaussSeidel;
+        tolerance       1e-8;
+        relTol          0.01;
+        nSweeps         1;
+    }
+
+    nuTildaFinal
+    {
+        $nuTilda;
+        tolerance       1e-8;
+        relTol          0;
+    }
+}
+
+PIMPLE
+{
+    nOuterCorrectors    1;
+    nCorrectors         1;
+    nNonOrthogonalCorrectors 0;
+}
+
+relaxationFactors
+{
+    fields
+    {
+        p               0.99;
+    }
+    equations
+    {
+        U               0.99;
+        nuTilda         1;
+    }
+}
+
+cache
+{
+    grad(U);
+}
+
+
+// ************************************************************************* //
