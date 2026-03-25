@@ -81,6 +81,7 @@ Foam::GAMGSolver::GAMGSolver
     interpolateCorrection_(false),
     scaleCorrection_(matrix.symmetric()),
     directSolveCoarsest_(false),
+    vectorDiag_(false),
 
     agglomeration_(GAMGAgglomeration::New(matrix_, controlDict_)),
 
@@ -377,6 +378,7 @@ void Foam::GAMGSolver::readControls()
     controlDict_.readIfPresent("interpolateCorrection", interpolateCorrection_);
     controlDict_.readIfPresent("scaleCorrection", scaleCorrection_);
     controlDict_.readIfPresent("directSolveCoarsest", directSolveCoarsest_);
+    controlDict_.readIfPresent("vectorDiag", vectorDiag_);
 
     if ((log_ >= 2) || debug)
     {
@@ -392,6 +394,7 @@ void Foam::GAMGSolver::readControls()
             << " interpolateCorrection:" << interpolateCorrection_
             << " scaleCorrection:" << scaleCorrection_
             << " directSolveCoarsest:" << directSolveCoarsest_
+            << " vectorDiag:" << vectorDiag_
             << endl;
     }
 }

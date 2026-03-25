@@ -116,6 +116,9 @@ class GAMGSolver
         //- Direct or iteratively solve the coarsest level
         bool directSolveCoarsest_;
 
+        //- Enable vector-diagonal (Ldu) hierarchy comparison
+        bool vectorDiag_;
+
         //- The agglomeration
         const GAMGAgglomeration& agglomeration_;
 
@@ -322,6 +325,10 @@ class GAMGSolver
             solveScalarField& coarsestCorrField,
             const solveScalarField& coarsestSource
         ) const;
+
+        //- Dump segregated and coupled GAMG matrices to text files
+        //  (output in GAMGVectorDiag/<field>/{segregated,coupled}/)
+        void dumpGAMGMatrices(const direction cmpt) const;
 
 
 public:

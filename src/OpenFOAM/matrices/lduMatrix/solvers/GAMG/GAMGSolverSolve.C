@@ -35,6 +35,9 @@ License
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
+
+// --- GAMG solve ---
+
 Foam::solverPerformance Foam::GAMGSolver::solve
 (
     scalarField& psi_s,
@@ -116,6 +119,12 @@ Foam::solverPerformance Foam::GAMGSolver::solve
             scratch1,
             scratch2
         );
+
+        // Dump GAMG matrices to text files for external comparison
+        if (vectorDiag_)
+        {
+            dumpGAMGMatrices(cmpt);
+        }
 
         do
         {

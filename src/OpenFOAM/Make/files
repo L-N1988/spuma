@@ -489,6 +489,7 @@ $(GAMG)/GAMGSolverAgglomerateMatrix.C
 $(GAMG)/GAMGSolverInterpolate.C
 $(GAMG)/GAMGSolverScale.C
 $(GAMG)/GAMGSolverSolve.C
+$(GAMG)/GAMGSolverLduVectorDiag.C
 
 GAMGInterfaces = $(GAMG)/interfaces
 $(GAMGInterfaces)/GAMGInterface/GAMGInterface.C
