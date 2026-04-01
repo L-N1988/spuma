@@ -34,7 +34,7 @@ License
 
 namespace Foam
 {
-namespace algebraicModels
+namespace RASModels
 {
 
 // * * * * * * * * * * * * Protected Member Functions  * * * * * * * * * * * //
@@ -90,7 +90,6 @@ void Kays<BasicTurbulenceModel>::correctAlphat()
     Info << average(this->alphat_) << nl;
     Info << Prt << nl;
 
-
     Info << "Running Kays" << nl;
 
     foamExecutor exec;
@@ -125,7 +124,7 @@ Kays<BasicTurbulenceModel>::Kays
     const word& type
 )
 :
-    algebraicThermalEddyViscosity<BasicTurbulenceModel>
+    thermalEddyViscosity<thermalRASModel<BasicTurbulenceModel>>
     (
         type,
         alpha,
@@ -160,7 +159,7 @@ Kays<BasicTurbulenceModel>::Kays
 template<class BasicTurbulenceModel>
 bool Kays<BasicTurbulenceModel>::read()
 {
-    if (algebraicThermalEddyViscosity<BasicTurbulenceModel>::read())
+    if (thermalEddyViscosity<thermalRASModel<BasicTurbulenceModel>>::read())
     {
         PrtInfty_.readIfPresent(this->coeffDict());
 
@@ -179,14 +178,14 @@ void Kays<BasicTurbulenceModel>::correct()
         return;
     }
 
-    algebraicThermalEddyViscosity<BasicTurbulenceModel>::correct();
+    thermalEddyViscosity<thermalRASModel<BasicTurbulenceModel>>::correct();
     correctAlphat();
 }
 
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-} // End namespace algebraicModels
+} // End namespace RASModels
 } // End namespace Foam
 
 // ************************************************************************* //

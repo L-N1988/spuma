@@ -6,7 +6,7 @@
      \\/     M anipulation  |
 -------------------------------------------------------------------------------
     Copyright (C) 2013-2017 OpenFOAM Foundation
-    Copyright (C) 2021 OpenCFD Ltd.
+    Copyright (C) 2021-2022 OpenCFD Ltd.
     Copyright (C) 2026 Cineca
 -------------------------------------------------------------------------------
 License
@@ -25,25 +25,19 @@ License
     You should have received a copy of the GNU General Public License
     along with OpenFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
-Namespace
-    Foam::algebraicModels
-
-Description
-    Namespace for algebraic models.
-
 Class
-    Foam::algebraicModel
+    Foam::thermalRASModel
 
 Description
-    Templated abstract base class for algebraic models
+    Templated abstract base class for thermal RAS turbulence models
 
 SourceFiles
-    algebraicModel.C
+    thermalRASModel.C
 
 \*---------------------------------------------------------------------------*/
 
-#ifndef algebraicModel_H
-#define algebraicModel_H
+#ifndef Foam_thermalRASModel_H
+#define Foam_thermalRASModel_H
 
 #include "ThermalTurbulenceModel.H"
 
@@ -53,20 +47,44 @@ namespace Foam
 {
 
 /*---------------------------------------------------------------------------*\
-                           Class algebraicModel Declaration
+                        Class thermalRASModelBase Declaration
+\*---------------------------------------------------------------------------*/
+
+class thermalRASModelBase
+{
+public:
+
+    //- Runtime type information
+    ClassName("RASModelBase");
+
+
+    // Constructors
+
+        //- Constructor
+        thermalRASModelBase() noexcept = default;
+
+
+    //- Destructor
+    virtual ~thermalRASModelBase() = default;
+};
+
+
+/*---------------------------------------------------------------------------*\
+                           Class thermalRASModel Declaration
 \*---------------------------------------------------------------------------*/
 
 template<class BasicTurbulenceModel>
-class algebraicModel
+class thermalRASModel
 :
+    public thermalRASModelBase,
     public BasicTurbulenceModel
 {
 protected:
 
     // Protected Data
 
-        //- Algebraic coefficients dictionary
-        dictionary algebraicDict_;
+        //- RAS coefficients dictionary
+        dictionary RASDict_;
 
         //- Turbulence on/off flag
         Switch turbulence_;
@@ -76,9 +94,6 @@ protected:
 
         //- Model coefficients dictionary
         dictionary coeffDict_;
-
-        //- Empirical model constant
-        dimensionedScalar Ce_;
 
         //- Lower limit of k
         dimensionedScalar kMin_;
@@ -96,10 +111,10 @@ protected:
         virtual void printCoeffs(const word& type);
 
         //- No copy construct
-        algebraicModel(const algebraicModel&) = delete;
+        thermalRASModel(const thermalRASModel&) = delete;
 
         //- No copy assignment
-        void operator=(const algebraicModel&) = delete;
+        void operator=(const thermalRASModel&) = delete;
 
 
 public:
@@ -111,7 +126,7 @@ public:
 
 
     //- Runtime type information
-    TypeName("algebraic");
+    TypeName("RAS");
 
 
     // Declare run-time constructor selection table
@@ -119,7 +134,7 @@ public:
         declareRunTimeSelectionTable
         (
             autoPtr,
-            algebraicModel,
+            thermalRASModel,
             dictionary,
             (
                 const alphaField& alpha,
@@ -138,7 +153,7 @@ public:
     // Constructors
 
         //- Construct from components
-        algebraicModel
+        thermalRASModel
         (
             const word& type,
             const alphaField& alpha,
@@ -154,8 +169,8 @@ public:
 
     // Selectors
 
-        //- Return a reference to the selected algebraic model
-        static autoPtr<algebraicModel> New
+        //- Return a reference to the selected RAS model
+        static autoPtr<thermalRASModel> New
         (
             const alphaField& alpha,
             const rhoField& rho,
@@ -169,7 +184,7 @@ public:
 
 
     //- Destructor
-    virtual ~algebraicModel() = default;
+    virtual ~thermalRASModel() = default;
 
 
     // Member Functions
@@ -180,30 +195,47 @@ public:
 
         // Access
 
+            //- Return the lower allowable limit for k (default: SMALL)
+            const dimensionedScalar& kMin() const noexcept
+            {
+                return kMin_;
+            }
+
+            //- Return the lower allowable limit for epsilon (default: SMALL)
+            const dimensionedScalar& epsilonMin() const noexcept
+            {
+                return epsilonMin_;
+            }
+
+            //- Return the lower allowable limit for omega (default: SMALL)
+            const dimensionedScalar& omegaMin() const noexcept
+            {
+                return omegaMin_;
+            }
+
+            //- Allow kMin to be changed
+            dimensionedScalar& kMin() noexcept
+            {
+                return kMin_;
+            }
+
+            //- Allow epsilonMin to be changed
+            dimensionedScalar& epsilonMin() noexcept
+            {
+                return epsilonMin_;
+            }
+
+            //- Allow omegaMin to be changed
+            dimensionedScalar& omegaMin() noexcept
+            {
+                return omegaMin_;
+            }
+
             //- Const access to the coefficients dictionary
             virtual const dictionary& coeffDict() const
             {
                 return coeffDict_;
             }
-
-            // Return the empirical model constant
-            const dimensionedScalar& Ce() const noexcept
-            {
-                return Ce_;
-            }
-
-            //- Return the lower allowable limit for k (default: SMALL)
-            const dimensionedScalar& kMin() const
-            {
-                return kMin_;
-            }
-
-            //- Allow kMin to be changed
-            dimensionedScalar& kMin()
-            {
-                return kMin_;
-            }
-
 
         //- Return the effective thermal diffusivity
         virtual tmp<volScalarField> alphaEff() const
@@ -242,7 +274,7 @@ public:
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 #ifdef NoRepository
-    #include "algebraicModel.C"
+    #include "thermalRASModel.C"
 #endif
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //

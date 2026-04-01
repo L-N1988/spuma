@@ -27,12 +27,12 @@ License
 
 \*---------------------------------------------------------------------------*/
 
-#include "algebraicModel.H"
+#include "thermalRASModel.H"
 
 // * * * * * * * * * * * * * Protected Member Functions  * * * * * * * * * * //
 
 template<class BasicTurbulenceModel>
-void Foam::algebraicModel<BasicTurbulenceModel>::printCoeffs(const word& type)
+void Foam::thermalRASModel<BasicTurbulenceModel>::printCoeffs(const word& type)
 {
     if (printCoeffs_)
     {
@@ -44,7 +44,7 @@ void Foam::algebraicModel<BasicTurbulenceModel>::printCoeffs(const word& type)
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
 
 template<class BasicTurbulenceModel>
-Foam::algebraicModel<BasicTurbulenceModel>::algebraicModel
+Foam::thermalRASModel<BasicTurbulenceModel>::thermalRASModel
 (
     const word& type,
     const alphaField& alpha,
@@ -69,25 +69,16 @@ Foam::algebraicModel<BasicTurbulenceModel>::algebraicModel
         transport,
         propertiesName
     ),
-    algebraicDict_(this->subOrEmptyDict("algebraic")),
-    turbulence_(algebraicDict_.getOrDefault<Switch>("turbulence", true)),
-    printCoeffs_(algebraicDict_.getOrDefault<Switch>("printCoeffs", false)),
-    coeffDict_(algebraicDict_.optionalSubDict(type + "Coeffs")),
-    Ce_
-    (
-        dimensioned<scalar>::getOrAddToDict
-        (
-            "Ce",
-            algebraicDict_,
-            1.048
-        )
-    ),
+    RASDict_(this->subOrEmptyDict("RAS")),
+    turbulence_(RASDict_.getOrDefault<Switch>("turbulence", true)),
+    printCoeffs_(RASDict_.getOrDefault<Switch>("printCoeffs", false)),
+    coeffDict_(RASDict_.optionalSubDict(type + "Coeffs")),
     kMin_
     (
         dimensioned<scalar>::getOrAddToDict
         (
             "kMin",
-            algebraicDict_,
+            RASDict_,
             sqr(dimVelocity),
             SMALL
         )
@@ -97,7 +88,7 @@ Foam::algebraicModel<BasicTurbulenceModel>::algebraicModel
         dimensioned<scalar>::getOrAddToDict
         (
             "epsilonMin",
-            algebraicDict_,
+            RASDict_,
             kMin_.dimensions()/dimTime,
             SMALL
         )
@@ -107,20 +98,23 @@ Foam::algebraicModel<BasicTurbulenceModel>::algebraicModel
         dimensioned<scalar>::getOrAddToDict
         (
             "omegaMin",
-            algebraicDict_,
+            RASDict_,
             dimless/dimTime,
             SMALL
         )
     )
 {
+    // Force the construction of the mesh deltaCoeffs which may be needed
+    // for the construction of the derived models and BCs
+    this->mesh_.deltaCoeffs();
 }
 
 
 // * * * * * * * * * * * * * * * * Selectors * * * * * * * * * * * * * * * * //
 
 template<class BasicTurbulenceModel>
-Foam::autoPtr<Foam::algebraicModel<BasicTurbulenceModel>>
-Foam::algebraicModel<BasicTurbulenceModel>::New
+Foam::autoPtr<Foam::thermalRASModel<BasicTurbulenceModel>>
+Foam::thermalRASModel<BasicTurbulenceModel>::New
 (
     const alphaField& alpha,
     const rhoField& rho,
@@ -145,15 +139,15 @@ Foam::algebraicModel<BasicTurbulenceModel>::New
         )
     );
 
-    const dictionary& dict = modelDict.subDict("algebraic");
+    const dictionary& dict = modelDict.subDict("RAS");
 
     const word modelType
     (
-        // "algebraicModel" for v2006 and earlier
-        dict.getCompat<word>("model", {{"algebraicModel", -2006}})
+        // "RASModel" for v2006 and earlier
+        dict.getCompat<word>("model", {{"RASModel", -2006}})
     );
 
-    Info<< "Selecting algebraic turbulence model " << modelType << endl;
+    Info<< "Selecting thermal RAS turbulence model " << modelType << endl;
 
     auto* ctorPtr = dictionaryConstructorTable(modelType);
 
@@ -162,13 +156,13 @@ Foam::algebraicModel<BasicTurbulenceModel>::New
         FatalIOErrorInLookup
         (
             dict,
-            "algebraic model",
+            "thermal RAS model",
             modelType,
             *dictionaryConstructorTablePtr_
         ) << exit(FatalIOError);
     }
 
-    return autoPtr<algebraicModel>
+    return autoPtr<thermalRASModel>
     (
         ctorPtr(alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
     );
@@ -178,18 +172,18 @@ Foam::algebraicModel<BasicTurbulenceModel>::New
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
 template<class BasicTurbulenceModel>
-bool Foam::algebraicModel<BasicTurbulenceModel>::read()
+bool Foam::thermalRASModel<BasicTurbulenceModel>::read()
 {
     if (BasicTurbulenceModel::read())
     {
-        algebraicDict_ <<= this->subDict("algebraic");
-        algebraicDict_.readEntry("turbulence", turbulence_);
+        RASDict_ <<= this->subDict("RAS");
+        RASDict_.readEntry("turbulence", turbulence_);
 
-        coeffDict_ <<= algebraicDict_.optionalSubDict(type() + "Coeffs");
+        coeffDict_ <<= RASDict_.optionalSubDict(type() + "Coeffs");
 
-        Ce_.readIfPresent(algebraicDict_);
-
-        kMin_.readIfPresent(algebraicDict_);
+        kMin_.readIfPresent(RASDict_);
+        epsilonMin_.readIfPresent(RASDict_);
+        omegaMin_.readIfPresent(RASDict_);
 
         return true;
     }
@@ -197,46 +191,39 @@ bool Foam::algebraicModel<BasicTurbulenceModel>::read()
     return false;
 }
 
-
 template<class BasicTurbulenceModel>
 Foam::tmp<Foam::volScalarField>
-Foam::algebraicModel<BasicTurbulenceModel>::epsilon() const
+Foam::thermalRASModel<BasicTurbulenceModel>::epsilon() const
 {
-    return tmp<volScalarField>::New
+    const scalar Cmu = 0.09;
+
+    return volScalarField::New
     (
-        IOobject
-        (
-            IOobject::groupName("epsilon", this->alphaRhoPhi_.group()),
-            this->mesh_.time().timeName(),
-            this->mesh_
-        ),
-        this->Ce()*pow(this->k(), 1.5)
+        IOobject::groupName("epsilon", this->alphaRhoPhi_.group()),
+        IOobject::NO_REGISTER,
+        Cmu*this->k()*this->omega()
     );
 }
 
 
 template<class BasicTurbulenceModel>
 Foam::tmp<Foam::volScalarField>
-Foam::algebraicModel<BasicTurbulenceModel>::omega() const
+Foam::thermalRASModel<BasicTurbulenceModel>::omega() const
 {
     const scalar betaStar = 0.09;
     const dimensionedScalar k0(sqr(dimLength/dimTime), SMALL);
 
-    return tmp<volScalarField>::New
+    return volScalarField::New
     (
-        IOobject
-        (
-            IOobject::groupName("omega", this->alphaRhoPhi_.group()),
-            this->mesh_.time().timeName(),
-            this->mesh_
-        ),
+        IOobject::groupName("omega", this->alphaRhoPhi_.group()),
+        IOobject::NO_REGISTER,
         this->epsilon()/(betaStar*(this->k() + k0))
     );
 }
 
 
 template<class BasicTurbulenceModel>
-void Foam::algebraicModel<BasicTurbulenceModel>::correct()
+void Foam::thermalRASModel<BasicTurbulenceModel>::correct()
 {
     BasicTurbulenceModel::correct();
 }

@@ -33,10 +33,8 @@ License
 #include "addToRunTimeSelectionTable.H"
 #include "makeThermalTurbulenceModel.H"
 
-// #include "RASModel.H"
-// #include "LESModel.H"
 #include "laminarThermalModel.H"
-#include "algebraicModel.H"
+#include "thermalRASModel.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -50,19 +48,15 @@ makeThermalTurbulenceModelTypes
     incompressibleTurbulenceModel
 );
 
-#define makeLaminarThermalModel(Type)                                                 \
-    makeTemplatedThermalTurbulenceModel                                               \
+#define makeLaminarThermalModel(Type)                                                                 \
+    makeTemplatedThermalTurbulenceModel                                                               \
     (fluidThermoincompressibleTurbulenceModelIncompressibleThermalTurbulenceModel, laminar, Type)
 
-#define makeAlgebraicThermalModel(Type)                                               \
-    makeTemplatedThermalTurbulenceModel                                               \
-    (fluidThermoincompressibleTurbulenceModelIncompressibleThermalTurbulenceModel, algebraic, Type)
+#define makeRASThermalModel(Type)                                                                 \
+    makeTemplatedThermalTurbulenceModel                                                               \
+    (fluidThermoincompressibleTurbulenceModelIncompressibleThermalTurbulenceModel, RAS, Type)
 
-/*#define makeRASThermalModel(Type)                                                     \
-    makeTemplatedThermalTurbulenceModel                                               \
-    (fluidThermotransportModelIncompressibleThermalTurbulenceModel, RAS, Type)
-
-#define makeLESThermalModel(Type)                                                     \
+/*#define makeLESThermalModel(Type)                                                     \
     makeTemplatedThermalTurbulenceModel                                               \
     (fluidThermotransportModelIncompressibleThermalTurbulenceModel, LES, Type)*/
 

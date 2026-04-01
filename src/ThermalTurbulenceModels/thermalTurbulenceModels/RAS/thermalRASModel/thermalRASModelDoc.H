@@ -26,10 +26,10 @@ License
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-\defgroup grpAlgebraicThermalTurbulence algebraic thermal turbulence
+\defgroup grpthermalRASTurbulence thermal RAS turbulence
 @{
-    \ingroup grpThermalTurbulence
-    This group contains algebraic models.
+    \ingroup grpthermalTurbulence
+    This group contains thermal RAS models.
 @}
 
 \*---------------------------------------------------------------------------*/

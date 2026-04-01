@@ -26,10 +26,10 @@ License
     along with OpenFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
 Class
-    Foam::algebraicModels::Kays
+    Foam::RASModels::Kays
 
 Group
-    grpAlgebraicThermalTurbulence
+    grpRASThermalTurbulence
 
 Description
     The Kays correlation model.
@@ -47,14 +47,14 @@ SourceFiles
 #ifndef Kays_H
 #define Kays_H
 
-#include "algebraicModel.H"
-#include "algebraicThermalEddyViscosity.H"
+#include "thermalRASModel.H"
+#include "thermalEddyViscosity.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 namespace Foam
 {
-namespace algebraicModels
+namespace RASModels
 {
 
 /*---------------------------------------------------------------------------*\
@@ -64,7 +64,7 @@ namespace algebraicModels
 template<class BasicTurbulenceModel>
 class Kays
 :
-    public algebraicThermalEddyViscosity<BasicTurbulenceModel>
+    public thermalEddyViscosity<thermalRASModel<BasicTurbulenceModel>>
 {
     // Private Member Functions
 
@@ -79,7 +79,9 @@ protected:
 
     // Protected data
 
-        dimensionedScalar PrtInfty_;
+        // Model coefficients
+
+            dimensionedScalar PrtInfty_;
 
 
     // Protected Member Functions
@@ -143,7 +145,7 @@ public:
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-} // End namespace algebraicModels
+} // End namespace RASModels
 } // End namespace Foam
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
