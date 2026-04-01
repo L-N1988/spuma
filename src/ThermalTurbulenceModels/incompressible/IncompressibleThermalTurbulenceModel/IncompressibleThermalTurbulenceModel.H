@@ -71,7 +71,6 @@ public:
     typedef geometricOneField alphaField;
     typedef geometricOneField rhoField;
     typedef ThermoPhysicalModel thermoPhysicalModel;
-    // typedef IncompressibleTurbulenceModel<TransportModel> momentumTurbulenceModel;
     typedef TransportModel transportModel;
 
     // Constructors
@@ -100,7 +99,6 @@ public:
             const surfaceScalarField& phi,
             const ThermoPhysicalModel& thermoPhysicalModel,
 	          TransportModel& transportModel,
-//	          IncompressibleTurbulenceModel<TransportModel>& momentumTurbulenceModel,
             const word& propertiesName = thermalTurbulenceModel::propertiesName
         );
 
@@ -111,7 +109,7 @@ public:
 
     // Member Functions
 
-        //- Return the effective stress tensor
+        /* //- Return the effective stress tensor
         virtual tmp<volSymmTensorField> devReff() const;
 
         //- Return the effective stress tensor based on a given velocity field
@@ -140,7 +138,7 @@ public:
         (
             const volScalarField& rho,
             volVectorField& U
-        ) const;
+        ) const;*/
 };
 
 

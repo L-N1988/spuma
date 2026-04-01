@@ -219,25 +219,25 @@ Foam::laminarThermalModel<BasicTurbulenceModel>::alphat
 
 template<class BasicTurbulenceModel>
 Foam::tmp<Foam::volScalarField>
-Foam::laminarThermalModel<BasicTurbulenceModel>::nuEff() const
+Foam::laminarThermalModel<BasicTurbulenceModel>::alphaEff() const
 {
     return volScalarField::New
     (
-        IOobject::groupName("nuEff", this->alphaRhoPhi_.group()),
+        IOobject::groupName("alphaEff", this->alphaRhoPhi_.group()),
         IOobject::NO_REGISTER,
-        this->nu()
+        this->thermo().alpha()
     );
 }
 
 
 template<class BasicTurbulenceModel>
 Foam::tmp<Foam::scalarField>
-Foam::laminarThermalModel<BasicTurbulenceModel>::nuEff
+Foam::laminarThermalModel<BasicTurbulenceModel>::alphaEff
 (
     const label patchi
 ) const
 {
-    return this->nu(patchi);
+    return this->thermo().alpha(patchi);
 }
 
 

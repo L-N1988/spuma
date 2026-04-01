@@ -124,11 +124,11 @@ public:
         //- Return the thermal turbulence viscosity on patch
         virtual tmp<scalarField> alphat(const label patchi) const;
 
-        //- Return the effective viscosity, i.e. the laminar viscosity
-        virtual tmp<volScalarField> nuEff() const;
+        //- Return the effective thermal diffusivity, i.e. the laminar thermal diffusivity
+        virtual tmp<volScalarField> alphaEff() const;
 
-        //- Return the effective viscosity on patch
-        virtual tmp<scalarField> nuEff(const label patchi) const;
+        //- Return the effective thermal diffusivity on patch
+        virtual tmp<scalarField> alphaEff(const label patchi) const;
 
         //- Correct the laminar viscosity
         virtual void correct();

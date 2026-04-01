@@ -205,23 +205,23 @@ public:
             }
 
 
-        //- Return the effective viscosity
-        virtual tmp<volScalarField> nuEff() const
+        //- Return the effective thermal diffusivity
+        virtual tmp<volScalarField> alphaEff() const
         {
             return tmp<volScalarField>
             (
                 new volScalarField
                 (
-                    IOobject::groupName("nuEff", this->alphaRhoPhi_.group()),
-                    this->alphat() /*+ this->nu()*/
+                    IOobject::groupName("alphaEff", this->alphaRhoPhi_.group()),
+                    this->alphat() + this->thermo().alpha()
                 )
             );
         }
 
-        //- Return the effective viscosity on patch
-        virtual tmp<scalarField> nuEff(const label patchi) const
+        //- Return the effective thermal diffusivity on patch
+        virtual tmp<scalarField> alphaEff(const label patchi) const
         {
-            return this->alphat(patchi) /*+ this->nu(patchi)*/;
+            return this->alphat(patchi) + this->thermo().alpha(patchi);
         }
 
         //- Return the turbulence kinetic energy dissipation rate

@@ -75,7 +75,6 @@ Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>:
     const volVectorField& U,
     const surfaceScalarField& phi,
     const ThermoPhysicalModel& thermo,
- //         IncompressibleTurbulenceModel<TransportModel>& momentumTurbulenceModel,
           transportModel& transport,
     const word& propertiesName
 )
@@ -107,7 +106,7 @@ Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>:
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
-template<class ThermoPhysicalModel, class TransportModel>
+/*template<class ThermoPhysicalModel, class TransportModel>
 Foam::tmp<Foam::volSymmTensorField>
 Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>::devReff() const
 {
@@ -184,7 +183,7 @@ Foam::IncompressibleThermalTurbulenceModel<ThermoPhysicalModel, TransportModel>:
     NotImplemented;
 
     return divDevReff(U);
-}
+}*/
 
 
 // ************************************************************************* //

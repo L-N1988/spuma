@@ -57,7 +57,7 @@ Foam::incompressibleThermalTurbulenceModel::incompressibleThermalTurbulenceModel
 {}
 
 
-Foam::tmp<Foam::volScalarField>
+/*Foam::tmp<Foam::volScalarField>
 Foam::incompressibleThermalTurbulenceModel::mu() const
 {
     return nu();
@@ -88,15 +88,15 @@ Foam::incompressibleThermalTurbulenceModel::mut(const label patchi) const
 Foam::tmp<Foam::volScalarField>
 Foam::incompressibleThermalTurbulenceModel::muEff() const
 {
-    return nuEff();
+    return alphaEff();
 }
 
 
 Foam::tmp<Foam::scalarField>
 Foam::incompressibleThermalTurbulenceModel::muEff(const label patchi) const
 {
-    return nuEff(patchi);
-}
+    return alphaEff(patchi);
+}*/
 
 
 // ************************************************************************* //

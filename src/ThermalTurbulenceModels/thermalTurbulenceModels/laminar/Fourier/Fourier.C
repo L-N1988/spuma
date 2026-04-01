@@ -115,25 +115,25 @@ Fourier<BasicTurbulenceModel>::alphat
 
 template<class BasicTurbulenceModel>
 tmp<volScalarField>
-Fourier<BasicTurbulenceModel>::nuEff() const
+Fourier<BasicTurbulenceModel>::alphaEff() const
 {
     return volScalarField::New
     (
-        IOobject::groupName("nuEff", this->alphaRhoPhi_.group()),
+        IOobject::groupName("alphaEff", this->alphaRhoPhi_.group()),
         IOobject::NO_REGISTER,
-        this->nu()
+        this->thermo().alpha()
     );
 }
 
 
 template<class BasicTurbulenceModel>
 tmp<scalarField>
-Fourier<BasicTurbulenceModel>::nuEff
+Fourier<BasicTurbulenceModel>::alphaEff
 (
     const label patchi
 ) const
 {
-    return this->nu(patchi);
+    return this->thermo().alpha(patchi);
 }
 
 

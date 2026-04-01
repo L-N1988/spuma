@@ -119,7 +119,7 @@ public:
 
 
         //- Return the laminar dynamic viscosity
-        virtual tmp<volScalarField> mu() const;
+        /*virtual tmp<volScalarField> mu() const;
 
         //- Return the laminar dynamic viscosity on patch
         virtual tmp<scalarField> mu(const label patchi) const;
@@ -134,10 +134,10 @@ public:
         virtual tmp<volScalarField> muEff() const;
 
         //- Return the effective dynamic viscosity on patch
-        virtual tmp<scalarField> muEff(const label patchi) const;
+        virtual tmp<scalarField> muEff(const label patchi) const;*/
 
         //- Return the effective stress tensor including the laminar stress
-        virtual tmp<volSymmTensorField> devReff() const = 0;
+        /* virtual tmp<volSymmTensorField> devReff() const = 0;
 
         //- Return the effective stress tensor including
         //- the laminar stress based on a given velocity field
@@ -147,7 +147,7 @@ public:
         ) const = 0;
 
         //- Return the source term for the momentum equation
-        virtual tmp<fvVectorMatrix> divDevReff(volVectorField& U) const = 0;
+        virtual tmp<fvVectorMatrix> divDevReff(volVectorField& U) const = 0;*/
 };
 
 

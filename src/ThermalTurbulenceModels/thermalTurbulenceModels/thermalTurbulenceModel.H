@@ -164,25 +164,25 @@ public:
         }
 
         //- Return the laminar viscosity
-        virtual tmp<volScalarField> nu() const = 0;
+        // virtual tmp<volScalarField> nu() const = 0;
 
         //- Return the laminar viscosity on patch
-        virtual tmp<scalarField> nu(const label patchi) const = 0;
+        // virtual tmp<scalarField> nu(const label patchi) const = 0;
 
-        //- Return the thermal turbulence viscosity
+        //- Return the thermal turbulence diffusivity
         virtual tmp<volScalarField> alphat() const = 0;
 
-        //- Return the thermal turbulence viscosity on patch
+        //- Return the thermal turbulence diffusivity on patch
         virtual tmp<scalarField> alphat(const label patchi) const = 0;
 
-        //- Return the effective viscosity
-        virtual tmp<volScalarField> nuEff() const = 0;
+        //- Return the effective thermal diffusivity
+        virtual tmp<volScalarField> alphaEff() const = 0;
 
-        //- Return the effective viscosity on patch
-        virtual tmp<scalarField> nuEff(const label patchi) const = 0;
+        //- Return the effective thermal diffusivity on patch
+        virtual tmp<scalarField> alphaEff(const label patchi) const = 0;
 
         //- Return the laminar dynamic viscosity
-        virtual tmp<volScalarField> mu() const = 0;
+        /*virtual tmp<volScalarField> mu() const = 0;
 
         //- Return the laminar dynamic viscosity on patch
         virtual tmp<scalarField> mu(const label patchi) const = 0;
@@ -197,7 +197,7 @@ public:
         virtual tmp<volScalarField> muEff() const = 0;
 
         //- Return the effective dynamic viscosity on patch
-        virtual tmp<scalarField> muEff(const label patchi) const = 0;
+        virtual tmp<scalarField> muEff(const label patchi) const = 0;*/
 
         //- Return the turbulence kinetic energy
         virtual tmp<volScalarField> k() const = 0;

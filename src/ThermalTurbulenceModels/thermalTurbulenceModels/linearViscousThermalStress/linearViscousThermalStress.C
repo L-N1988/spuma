@@ -97,7 +97,7 @@ Foam::linearViscousThermalStress<BasicTurbulenceModel>::devRhoReff
                 IOobject::NO_READ,
                 IOobject::NO_WRITE
             ),
-            (-(this->alpha_*this->rho_*this->nuEff()))
+            (-(this->alpha_*this->rho_*this->alphaEff()))
            *devTwoSymm(fvc::grad(U))
         )
     );
@@ -113,8 +113,8 @@ Foam::linearViscousThermalStress<BasicTurbulenceModel>::divDevRhoReff
 {
     return
     (
-      - fvc::div((this->alpha_*this->rho_*this->nuEff())*dev2(T(fvc::grad(U))))
-      - fvm::laplacian(this->alpha_*this->rho_*this->nuEff(), U)
+      - fvc::div((this->alpha_*this->rho_*this->alphaEff())*dev2(T(fvc::grad(U))))
+      - fvm::laplacian(this->alpha_*this->rho_*this->alphaEff(), U)
     );
 }
 
@@ -129,8 +129,8 @@ Foam::linearViscousThermalStress<BasicTurbulenceModel>::divDevRhoReff
 {
     return
     (
-      - fvc::div((this->alpha_*rho*this->nuEff())*dev2(T(fvc::grad(U))))
-      - fvm::laplacian(this->alpha_*rho*this->nuEff(), U)
+      - fvc::div((this->alpha_*rho*this->alphaEff())*dev2(T(fvc::grad(U))))
+      - fvm::laplacian(this->alpha_*rho*this->alphaEff(), U)
     );
 }
 

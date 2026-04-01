@@ -4,8 +4,22 @@ autoPtr<fluidThermo> pThermo
 (
     fluidThermo::New(mesh)
 );
+
 fluidThermo& thermo = pThermo();
 thermo.validate(args.executable(), "h", "e");
+
+volScalarField rho
+(
+    IOobject
+    (
+        "rho",
+        runTime.timeName(),
+        mesh,
+        IOobject::NO_READ,
+        IOobject::NO_WRITE
+    ),
+    thermo.rho()
+);
 
 volScalarField& p = thermo.p();
 
@@ -23,6 +37,8 @@ volScalarField p
     mesh
 );*/
 
+#include "readGravitationalAcceleration.H"
+
 Info<< "Reading field U\n" << endl;
 volVectorField U
 (
@@ -37,7 +53,7 @@ volVectorField U
     mesh
 );
 
-Info<< "Reading field T\n" << endl;
+/*Info<< "Reading field T\n" << endl;
 volScalarField T
 (
     IOobject
@@ -49,8 +65,8 @@ volScalarField T
         IOobject::AUTO_WRITE
     ),
     mesh
-);
-// volScalarField& T = thermo.T();
+);*/
+volScalarField& T = thermo.T();
 
 #include "createPhi.H"
 
@@ -74,8 +90,8 @@ autoPtr<incompressible::thermalTurbulenceModel> thermalTurbulence
     incompressible::thermalTurbulenceModel::New(U, phi, thermo, momentumTurbulence)
 );
 
-dimensionedScalar Pr("Pr", dimless, laminarTransport);
-dimensionedScalar Prt("Prt", dimless, laminarTransport);
+// dimensionedScalar Pr("Pr", dimless, laminarTransport);
+// dimensionedScalar Prt("Prt", dimless, laminarTransport);
 
 #include "createMRF.H"
 #include "createFvOptions.H"
