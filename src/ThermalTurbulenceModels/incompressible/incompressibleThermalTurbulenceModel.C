@@ -57,46 +57,4 @@ Foam::incompressibleThermalTurbulenceModel::incompressibleThermalTurbulenceModel
 {}
 
 
-/*Foam::tmp<Foam::volScalarField>
-Foam::incompressibleThermalTurbulenceModel::mu() const
-{
-    return nu();
-}
-
-
-Foam::tmp<Foam::scalarField>
-Foam::incompressibleThermalTurbulenceModel::mu(const label patchi) const
-{
-    return nu(patchi);
-}
-
-
-Foam::tmp<Foam::volScalarField>
-Foam::incompressibleThermalTurbulenceModel::mut() const
-{
-    return alphat();
-}
-
-
-Foam::tmp<Foam::scalarField>
-Foam::incompressibleThermalTurbulenceModel::mut(const label patchi) const
-{
-    return alphat(patchi);
-}
-
-
-Foam::tmp<Foam::volScalarField>
-Foam::incompressibleThermalTurbulenceModel::muEff() const
-{
-    return alphaEff();
-}
-
-
-Foam::tmp<Foam::scalarField>
-Foam::incompressibleThermalTurbulenceModel::muEff(const label patchi) const
-{
-    return alphaEff(patchi);
-}*/
-
-
 // ************************************************************************* //
