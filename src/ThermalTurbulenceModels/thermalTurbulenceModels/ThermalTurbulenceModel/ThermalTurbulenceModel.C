@@ -101,33 +101,49 @@ Foam::ThermalTurbulenceModel<Alpha, Rho, BasicTurbulenceModel, ThermoPhysicalMod
             IOobject::groupName(propertiesName, alphaRhoPhi.group()),
             U.time().constant(),
             U.db(),
-            IOobject::MUST_READ,
+            IOobject::READ_IF_PRESENT,
             IOobject::NO_WRITE,
             IOobject::NO_REGISTER
         )
     );
 
-    const word modelType(dict.get<word>("simulationType"));
-
-    Info<< "Selecting thermal turbulence model type " << modelType << endl;
-
-    auto* ctorPtr = dictionaryConstructorTable(modelType);
-
-    if (!ctorPtr)
+    if (dict.size() > 0)
     {
-        FatalIOErrorInLookup
-        (
-            dict,
-            "simulationType",
-            modelType,
-            *dictionaryConstructorTablePtr_
-        ) << exit(FatalIOError);
-    }
+        const word modelType(dict.get<word>("simulationType"));
 
-    return autoPtr<ThermalTurbulenceModel>
-    (
-        ctorPtr(alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
-    );
+        Info<< "Selecting thermal turbulence model type " << modelType << endl;
+
+        auto* ctorPtr = dictionaryConstructorTable(modelType);
+
+        if (!ctorPtr)
+        {
+            FatalIOErrorInLookup
+            (
+                dict,
+                "simulationType",
+                modelType,
+                *dictionaryConstructorTablePtr_
+            ) << exit(FatalIOError);
+        }
+
+        return autoPtr<ThermalTurbulenceModel>
+        (
+            ctorPtr(alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
+        );
+    }
+    else
+    {
+        const word modelType = "RAS";
+
+        Info<< "Selecting default thermal turbulence model type " << modelType << endl;
+
+	auto* ctorPtr = dictionaryConstructorTable(modelType);
+
+        return autoPtr<ThermalTurbulenceModel>
+        (
+            ctorPtr(alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
+        );
+    }
 }
 
 

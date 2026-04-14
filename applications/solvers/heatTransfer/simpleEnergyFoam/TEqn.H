@@ -1,7 +1,5 @@
     // Energy equation
 
-    Info << average(T) << nl;
-
     fvScalarMatrix TEqn
     (
         fvm::div(phi, T)
@@ -16,4 +14,3 @@
 
     TEqn.solve();
 
-    Info << average(T) << nl;

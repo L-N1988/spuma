@@ -63,6 +63,9 @@ makeLaminarThermalModel(Fourier);
 // RAS models
 // -------------------------------------------------------------------------- //
 
+#include "constantPrt.H"
+makeRASThermalModel(constant);
+
 #include "Kays.H"
 makeRASThermalModel(Kays);
 

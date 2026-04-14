@@ -133,39 +133,55 @@ Foam::thermalRASModel<BasicTurbulenceModel>::New
             IOobject::groupName(propertiesName, alphaRhoPhi.group()),
             U.time().constant(),
             U.db(),
-            IOobject::MUST_READ,
+            IOobject::READ_IF_PRESENT,
             IOobject::NO_WRITE,
             IOobject::NO_REGISTER
         )
     );
 
-    const dictionary& dict = modelDict.subDict("RAS");
-
-    const word modelType
-    (
-        // "RASModel" for v2006 and earlier
-        dict.getCompat<word>("model", {{"RASModel", -2006}})
-    );
-
-    Info<< "Selecting thermal RAS turbulence model " << modelType << endl;
-
-    auto* ctorPtr = dictionaryConstructorTable(modelType);
-
-    if (!ctorPtr)
+    if (modelDict.size() > 0)
     {
-        FatalIOErrorInLookup
-        (
-            dict,
-            "thermal RAS model",
-            modelType,
-            *dictionaryConstructorTablePtr_
-        ) << exit(FatalIOError);
-    }
+        const dictionary& dict = modelDict.subDict("RAS");
 
-    return autoPtr<thermalRASModel>
-    (
-        ctorPtr(alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
-    );
+        const word modelType
+        (
+            // "RASModel" for v2006 and earlier
+            dict.getCompat<word>("model", {{"RASModel", -2006}})
+        );
+
+        Info<< "Selecting thermal RAS turbulence model " << modelType << endl;
+
+        auto* ctorPtr = dictionaryConstructorTable(modelType);
+
+        if (!ctorPtr)
+        {
+            FatalIOErrorInLookup
+            (
+                dict,
+                "thermal RAS model",
+                modelType,
+                *dictionaryConstructorTablePtr_
+            ) << exit(FatalIOError);
+        }
+
+        return autoPtr<thermalRASModel>
+        (
+            ctorPtr(alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
+        );
+    }
+    else
+    {
+        const word modelType = "constant";
+
+        Info<< "Selecting default thermal RAS turbulence model " << modelType << endl;
+
+	auto* ctorPtr = dictionaryConstructorTable(modelType);
+
+	return autoPtr<thermalRASModel>
+        (
+            ctorPtr(alpha, rho, U, alphaRhoPhi, phi, thermo, transport, propertiesName)
+        );
+    }
 }
 
 

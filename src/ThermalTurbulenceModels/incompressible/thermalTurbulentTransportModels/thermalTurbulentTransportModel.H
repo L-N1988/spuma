@@ -48,7 +48,6 @@ SourceFiles
 
 #include "IncompressibleThermalTurbulenceModel.H"
 #include "incompressibleTurbulenceModel.H"
-// #include "incompressible/transportModel/transportModel.H"
 #include "laminarThermalModel.H"
 #include "fluidThermo.H"
 

@@ -58,7 +58,7 @@ Foam::thermalTurbulenceModel::thermalTurbulenceModel
             IOobject::groupName(propertiesName, alphaRhoPhi.group()),
             U.time().constant(),
             U.db(),
-            IOobject::MUST_READ_IF_MODIFIED,
+            IOobject::READ_IF_PRESENT,
             IOobject::NO_WRITE
         )
     ),

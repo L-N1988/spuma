@@ -68,42 +68,41 @@ void Kays<BasicTurbulenceModel>::correctAlphat()
     const volScalarField& nut = tnut.cref();
     auto nutPtr = nut.cbegin();
 
-    const scalar Prt = this->PrtInfty_.value();
     auto alphatPtr = this->alphat_.begin();
-    
-    tmp<volScalarField> trho = this->thermo_.rho();
-    const volScalarField& rho = trho.cref();
-    auto rhoPtr = rho.cbegin();
+
+    tmp<volScalarField> tmu = this->transport_.mu();
+    const volScalarField& mu = tmu.cref();
+    auto muPtr = mu.cbegin();
 
     tmp<volScalarField> tnu = this->thermo_.nu();
     const volScalarField& nu = tnu.cref();
     auto nuPtr = nu.cbegin();
 
-    tmp<volScalarField> talpha = this->thermo_.alpha();
-    const volScalarField& alpha = talpha.cref();
-    auto alphaPtr = alpha.cbegin();
+    tmp<volScalarField> trho = this->thermo_.rho();
+    const volScalarField& rho = trho.cref();
+    auto rhoPtr = rho.cbegin();
 
-    Info << average(alpha/rho) << nl; 
-    Info << average(nu) << nl;
-    Info << average(rho) << nl;
-    Info << average(nut) << nl;
-    Info << average(this->alphat_) << nl;
-    Info << Prt << nl;
+    tmp<volScalarField> tcp = this->thermo_.Cp();
+    const volScalarField& cp = tcp.cref();
+    auto cpPtr = cp.cbegin();
 
-    Info << "Running Kays" << nl;
+    tmp<volScalarField> tkappa = this->thermo_.kappa();
+    const volScalarField& kappa = tkappa.cref();
+    auto kappaPtr = kappa.cbegin();
+
+    const scalar Prt = this->PrtInfty_.value();
 
     foamExecutor exec;
     auto Lambda = [=](label celli)
     {
-        const scalar Pr = nuPtr[celli]*rho[celli]/alphaPtr[celli];
-        const scalar IKaysPrt = nutPtr[celli] * Pr / (Prt * nutPtr[celli] * Pr + 0.7 * nuPtr[celli]);
+        const scalar Pr = (cpPtr[celli] * muPtr[celli]) / kappaPtr[celli];
+        const scalar IKaysPrt = (nutPtr[celli] * Pr) / (Prt * nutPtr[celli] * Pr + 0.7 * nuPtr[celli]);
         alphatPtr[celli] = rhoPtr[celli] * nutPtr[celli] * IKaysPrt;
     };
     exec.parallelFor(Lambda, this->alphat_.size());
 
     this->alphat_.correctBoundaryConditions();
     fv::options::New(this->mesh_).correct(this->alphat_);
-
     BasicTurbulenceModel::correctAlphat();
 }
 
